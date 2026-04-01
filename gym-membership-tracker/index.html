@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Membership Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Gym Membership Tracker</h1>
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-value" id="total-members">0</span>
+          <span class="stat-label">Total Members</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="active-members">0</span>
+          <span class="stat-label">Active</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="expired-members">0</span>
+          <span class="stat-label">Expired</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="monthly-revenue">$0</span>
+          <span class="stat-label">Monthly Revenue</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <input type="text" id="search" placeholder="Search members by name, email, or phone...">
+        <select id="filter-status">
+          <option value="all">All Status</option>
+          <option value="active">Active</option>
+          <option value="expired">Expired</option>
+          <option value="frozen">Frozen</option>
+        </select>
+        <select id="filter-plan">
+          <option value="all">All Plans</option>
+          <option value="basic">Basic</option>
+          <option value="standard">Standard</option>
+          <option value="premium">Premium</option>
+        </select>
+        <button class="btn btn-primary" id="add-member-btn">+ Add Member</button>
+      </div>
+
+      <table class="members-table">
+        <thead>
+          <tr>
+            <th data-sort="name">Name</th>
+            <th data-sort="email">Email</th>
+            <th data-sort="phone">Phone</th>
+            <th data-sort="plan">Plan</th>
+            <th data-sort="status">Status</th>
+            <th data-sort="startDate">Start Date</th>
+            <th data-sort="endDate">End Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="members-tbody"></tbody>
+      </table>
+      <p class="empty-state" id="empty-state">No members found. Click "+ Add Member" to get started.</p>
+    </main>
+  </div>
+
+  <!-- Add/Edit Member Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Member</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="member-form">
+        <input type="hidden" id="member-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name *</label>
+            <input type="text" id="first-name" required>
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name *</label>
+            <input type="text" id="last-name" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="plan">Membership Plan *</label>
+            <select id="plan" required>
+              <option value="">Select a plan</option>
+              <option value="basic">Basic - $29/mo</option>
+              <option value="standard">Standard - $49/mo</option>
+              <option value="premium">Premium - $79/mo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status">
+              <option value="active">Active</option>
+              <option value="frozen">Frozen</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="start-date">Start Date *</label>
+            <input type="date" id="start-date" required>
+          </div>
+          <div class="form-group">
+            <label for="end-date">End Date *</label>
+            <input type="date" id="end-date" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
